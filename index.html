@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scootifun Kids — Plan de Fabricación y Aprovisionamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --teal: #4DBFA8;
+    --teal-light: #E1F5EF;
+    --orange: #F6A623;
+    --orange-light: #FEF3DC;
+    --coral: #F05A4F;
+    --coral-light: #FDECEA;
+    --bg: #F9F6F0;
+    --white: #FFFFFF;
+    --text: #2C2C2A;
+    --text-muted: #7A7A78;
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 20px rgba(27,58,107,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.18);
+  }
+
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(77,191,168,0.22);
+    color: var(--teal);
+  }
+
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .burger span {
+    display: block; width: 24px; height: 2px;
+    background: white; border-radius: 2px; transition: .3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(77,191,168,.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(246,166,35,.10) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(77,191,168,.2);
+    border: 1px solid rgba(77,191,168,.4);
+    color: var(--teal);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,.65);
+    margin-bottom: 2rem;
+  }
+  .hero-authors {
+    display: inline-flex;
+    gap: 1rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius);
+    padding: 1rem 1.8rem;
+    font-size: .9rem;
+  }
+  .hero-authors .author { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-teal  { background: var(--teal); }
+  .dot-orange{ background: var(--orange); }
+  .dot-coral { background: var(--coral); }
+
+  /* ── DECORATIVE SHAPES ── */
+  .shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .06;
+  }
+  .s1 { width: 220px; height: 220px; background: var(--teal); top: -60px; left: -60px; }
+  .s2 { width: 160px; height: 160px; background: var(--orange); bottom: -40px; right: 10%; border-radius: 40% 60%; }
+  .s3 { width: 80px; height: 80px; background: var(--coral); top: 30px; right: 20%; }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  section { display: none; }
+  section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .icon-teal   { background: var(--teal-light); }
+  .icon-orange { background: var(--orange-light); }
+  .icon-coral  { background: var(--coral-light); }
+  .icon-navy   { background: #E8EEF8; }
+
+  .section-header h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.9rem;
+    color: var(--navy);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: .8rem;
+  }
+  .card p { font-size: .95rem; line-height: 1.7; color: var(--text); }
+
+  /* ── OBJECTIVES GRID ── */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .obj-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.2rem 1rem;
+    text-align: center;
+  }
+  .obj-card .emoji { font-size: 2rem; margin-bottom: .6rem; }
+  .obj-card p { font-size: .85rem; color: var(--text-muted); line-height: 1.5; font-weight: 600; }
+
+  .alcance-box {
+    background: var(--teal-light);
+    border-left: 5px solid var(--teal);
+    border-radius: var(--radius-sm);
+    padding: 1.2rem 1.4rem;
+    font-size: .93rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* ── PARTS TABLE ── */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .75rem;
+  }
+  .part-item {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    padding: .8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .88rem;
+    font-weight: 700;
+  }
+  .part-num {
+    background: var(--navy);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ── ASSEMBLY STEPS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.1rem 1.2rem;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    margin-bottom: .7rem;
+  }
+  .step-card h4 { font-size: .88rem; font-weight: 800; color: var(--navy); margin-bottom: .4rem; }
+  .step-card p  { font-size: .82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── PERT TABLE ── */
+  .pert-table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white);
+    font-size: .85rem;
+  }
+  thead th {
+    background: var(--navy);
+    color: white;
+    padding: .7rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: var(--radius) 0 0 0; }
+  thead th:last-child  { border-radius: 0 var(--radius) 0 0; }
+  tbody tr:nth-child(even) { background: #F5F8FC; }
+  tbody td { padding: .6rem 1rem; border-bottom: 1px solid #EEE; vertical-align: middle; }
+  .critical-yes {
+    background: #FFF3CD;
+    color: #7D5800;
+    font-weight: 800;
+    font-size: .78rem;
+    padding: 2px 10px;
+    border-radius: 99px;
+  }
+  .critical-no {
+    background: #E8EEF8;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: .78rem;
+    padding: 2px 10px;
+    border-radius: 99px;
+  }
+
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .route-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.2rem;
+  }
+  .route-card.critical { border-top: 4px solid var(--coral); }
+  .route-card.normal   { border-top: 4px solid var(--teal); }
+  .route-card .route-label { font-size: .75rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--text-muted); margin-bottom: .3rem; }
+  .route-card .route-path { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: .3rem; }
+  .route-card .route-time { font-size: 1.3rem; font-family: 'Fredoka One', cursive; color: var(--coral); }
+  .route-card.normal .route-time { color: var(--teal); }
+
+  /* ── SUPPLIERS ── */
+  .supplier-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .supplier-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .supplier-card.top { box-shadow: 0 0 0 3px var(--teal), var(--shadow); }
+  .supplier-header {
+    padding: 1rem 1.2rem .8rem;
+    border-bottom: 1px solid #EEE;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .supplier-name { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: var(--navy); }
+  .supplier-loc  { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+  .score-badge {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--white);
+    background: var(--teal);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+  }
+  .score-badge.high { background: var(--navy); }
+  .supplier-body { padding: .9rem 1.2rem; }
+  .supplier-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .83rem;
+    padding: 4px 0;
+    border-bottom: 1px dashed #F0EDE6;
+  }
+  .supplier-row:last-child { border-bottom: none; }
+  .sr-label { color: var(--text-muted); font-weight: 600; }
+  .sr-val   { font-weight: 700; color: var(--text); }
+  .sr-val.good { color: #2E7D32; }
+  .sr-val.mid  { color: #E65100; }
+
+  .best-table { margin-top: 1.5rem; }
+  .best-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.2rem;
+    margin-bottom: .75rem;
+  }
+  .best-type {
+    font-size: .78rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--text-muted);
+    min-width: 110px;
+  }
+  .best-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    color: var(--navy);
+    flex: 1;
+  }
+  .best-reason {
+    font-size: .82rem; color: var(--text-muted); font-weight: 600; text-align: right;
+  }
+  .supplier-tag {
+    font-size: .75rem; font-weight: 800;
+    background: var(--teal-light);
+    color: #0a7a5e;
+    border-radius: 99px;
+    padding: 3px 10px;
+    margin-left: 6px;
+  }
+
+  /* ── CONCLUSIONS ── */
+  .conclusion-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .conc-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.3rem;
+    border-top: 4px solid var(--teal);
+  }
+  .conc-card:nth-child(2) { border-top-color: var(--orange); }
+  .conc-card:nth-child(3) { border-top-color: var(--navy); }
+  .conc-card:nth-child(4) { border-top-color: var(--coral); }
+  .conc-card:nth-child(5) { border-top-color: #7BAD4E; }
+  .conc-card h4 { font-size: .88rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--navy); margin-bottom: .6rem; }
+  .conc-card p  { font-size: .86rem; line-height: 1.6; color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: .82rem;
+    margin-top: 4rem;
+  }
+  footer span { color: var(--teal); font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .nav-links { display: none; flex-direction: column; position: absolute;
+      top: 64px; left: 0; right: 0; background: var(--navy); padding: 1rem; gap: 2px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: .9rem; }
+    .burger { display: flex; }
+    .hero-authors { flex-direction: column; gap: .5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">🛴 <span>Scootifun</span> Kids</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="show('intro')" class="active">Introducción</a></li>
+    <li><a href="#" onclick="show('despiece')">Despiece</a></li>
+    <li><a href="#" onclick="show('montaje')">Montaje</a></li>
+    <li><a href="#" onclick="show('pert')">PERT / CPM</a></li>
+    <li><a href="#" onclick="show('proveedores')">Proveedores</a></li>
+    <li><a href="#" onclick="show('conclusiones')">Conclusiones</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleBurger()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+  <div class="hero-badge">Curso académico 2026</div>
+  <h1>Plan de <span>Fabricación</span><br>y Aprovisionamiento</h1>
+  <p class="hero-sub">Patinetes Infantiles · Diseñando diversión sobre ruedas</p>
+  <div class="hero-authors">
+    <div class="author"><div class="dot dot-teal"></div> Susana</div>
+    <div class="author"><div class="dot dot-orange"></div> Jessica</div>
+    <div class="author"><div class="dot dot-coral"></div> Xurxo</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ INTRODUCCIÓN ══ -->
+  <section id="intro" class="active">
+    <div class="section-header">
+      <div class="section-icon icon-teal">📋</div>
+      <h2>Introducción</h2>
+    </div>
+
+    <div class="card">
+      <p>Este trabajo se enmarca en el módulo de <strong>Gestión y Control del Aprovisionamiento</strong> y tiene como objetivo principal seleccionar los proveedores más adecuados para suministrar las piezas necesarias para la fabricación de un patinete infantil.</p>
+      <br>
+      <p>Para ello, partimos del diseño y despiece del patinete, analizando cada uno de los componentes que lo forman y las características técnicas requeridas para garantizar la calidad, seguridad y funcionalidad del producto final.</p>
+      <br>
+      <p>A lo largo del trabajo se identificarán posibles proveedores, se solicitarán ofertas y se evaluarán mediante criterios objetivos como el precio, la calidad, los plazos de entrega, la fiabilidad y las condiciones comerciales. El resultado será la selección de los proveedores óptimos para cada componente, asegurando un aprovisionamiento eficiente que contribuya al éxito de <strong>Scootifun Kids</strong> en el mercado de patinetes infantiles.</p>
+    </div>
+
+    <div class="section-header" style="margin-top:2rem">
+      <div class="section-icon icon-orange">🎯</div>
+      <h2>Objetivos del trabajo</h2>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="emoji">🔍</div>
+        <p>Identificar y analizar las piezas necesarias para la fabricación del patinete infantil</p>
+      </div>
+      <div class="obj-card">
+        <div class="emoji">🤝</div>
+        <p>Buscar y seleccionar proveedores potenciales para cada componente</p>
+      </div>
+      <div class="obj-card">
+        <div class="emoji">📊</div>
+        <p>Solicitar y comparar ofertas teniendo en cuenta criterios de evaluación definidos</p>
+      </div>
+      <div class="obj-card">
+        <div class="emoji">✅</div>
+        <p>Seleccionar los proveedores más adecuados para cada pieza</p>
+      </div>
+      <div class="obj-card">
+        <div class="emoji">📦</div>
+        <p>Asegurar un aprovisionamiento eficiente que garantice calidad, coste y plazo en la fabricación</p>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:2rem">
+      <div class="section-icon icon-navy">📌</div>
+      <h2>Alcance del trabajo</h2>
+    </div>
+    <div class="alcance-box">
+      Este trabajo abarca todas las piezas del patinete según el despiece proporcionado, desde los componentes estructurales hasta los elementos de fijación y acabado. No se contemplan en este estudio los procesos de fabricación ni el montaje, centrándose exclusivamente en la <strong>selección de proveedores</strong>.
+    </div>
+  </section>
+
+  <!-- ══ DESPIECE ══ -->
+  <section id="despiece">
+    <div class="section-header">
+      <div class="section-icon icon-teal">🔧</div>
+      <h2>Despiece del patinete</h2>
+    </div>
+    <div class="card">
+      <p>Vista explosionada y listado de los 38 componentes que forman el patinete infantil <strong>Scootifun Kids</strong>, facilitando su identificación y gestión para el aprovisionamiento y control del inventario.</p>
+    </div>
+    <div class="parts-grid" id="partsGrid"></div>
+  </section>
+
+  <!-- ══ MONTAJE ══ -->
+  <section id="montaje">
+    <div class="section-header">
+      <div class="section-icon icon-orange">🛠️</div>
+      <h2>Secuencia de montaje</h2>
+    </div>
+    <div class="card">
+      <p>Sigue estos 16 pasos en orden para montar correctamente el patinete infantil <strong>Scootifun Kids</strong>. Revisa periódicamente los tornillos y ajustes para garantizar la seguridad y el buen funcionamiento.</p>
+    </div>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </section>
+
+  <!-- ══ PERT ══ -->
+  <section id="pert">
+    <div class="section-header">
+      <div class="section-icon icon-coral">⏱️</div>
+      <h2>Diagrama PERT / CPM</h2>
+    </div>
+
+    <div class="routes-grid">
+      <div class="route-card critical">
+        <div class="route-label">🔴 Ruta Crítica (A)</div>
+        <div class="route-path">1 → 2 → 3 → 4 → 16</div>
+        <div class="route-time">20 min</div>
+      </div>
+      <div class="route-card normal">
+        <div class="route-label">Ruta B</div>
+        <div class="route-path">1 → 2 → 6 → 7 → 8 → 16</div>
+        <div class="route-time">30 min</div>
+      </div>
+      <div class="route-card normal">
+        <div class="route-label">Ruta C</div>
+        <div class="route-path">1 → 5 → 6 → 7 → 8 → 16</div>
+        <div class="route-time">35 min</div>
+      </div>
+      <div class="route-card normal">
+        <div class="route-label">Ruta D</div>
+        <div class="route-path">1 → 9 → 10 → 11 → 12 → 16</div>
+        <div class="route-time">23 min</div>
+      </div>
+      <div class="route-card normal">
+        <div class="route-label">Ruta E</div>
+        <div class="route-path">1 → 13 → 14 → 15 → 16</div>
+        <div class="route-time">22 min</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--coral-light); border-left: 5px solid var(--coral);">
+      <p>⚠️ <strong>Duración total del proyecto (Camino Crítico): 20 minutos.</strong> El Camino Crítico determina la duración mínima del proyecto. Cualquier retraso en las actividades críticas (marcadas en naranja) retrasará la entrega final del patinete.</p>
+    </div>
+
+    <div class="pert-table-wrap">
+      <table id="pertTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Actividad</th>
+            <th>Duración</th>
+            <th>Predecesoras</th>
+            <th>ES</th>
+            <th>EF</th>
+            <th>LS</th>
+            <th>LF</th>
+            <th>Slack</th>
+            <th>Crítico</th>
+          </tr>
+        </thead>
+        <tbody id="pertBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══ PROVEEDORES ══ -->
+  <section id="proveedores">
+    <div class="section-header">
+      <div class="section-icon icon-navy">🏭</div>
+      <h2>Selección de proveedores</h2>
+    </div>
+
+    <div class="card">
+      <p>Comparativa de proveedores evaluados para el suministro de piezas del patinete infantil. La evaluación consideró factores clave como calidad, capacidad de fabricación, plazos de entrega, precio y servicio.</p>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive; color:var(--navy); margin-bottom:1rem; font-size:1.25rem;">🔩 Acero, tubo y chapa</h3>
+    <div class="supplier-compare">
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Hierros Varela Urbieta</div><div class="supplier-loc">📍 Vigo</div></div>
+          <div class="score-badge">8,5/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Material</span><span class="sr-val">Acero y tubo</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">14, 8, 16</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad acero</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">24–72 h</span></div>
+          <div class="supplier-row"><span class="sr-label">Precio</span><span class="sr-val mid">Alto</span></div>
+          <div class="supplier-row"><span class="sr-label">Stock</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">ISO 9001</span><span class="sr-val good">✔</span></div>
+        </div>
+      </div>
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Grupo Caamaño</div><div class="supplier-loc">📍 A Coruña</div></div>
+          <div class="score-badge">8/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Material</span><span class="sr-val">Chapa industrial</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">9, 5</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad acero</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">3–5 días</span></div>
+          <div class="supplier-row"><span class="sr-label">Precio</span><span class="sr-val good">Medio</span></div>
+          <div class="supplier-row"><span class="sr-label">Stock</span><span class="sr-val mid">Media</span></div>
+          <div class="supplier-row"><span class="sr-label">ISO 9001</span><span class="sr-val good">✔</span></div>
+        </div>
+      </div>
+      <div class="supplier-card top">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Laser Galicia ⭐</div><div class="supplier-loc">📍 Porriño</div></div>
+          <div class="score-badge high">9/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Material</span><span class="sr-val">Corte láser y tubo</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">5, 9, 14</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad acero</span><span class="sr-val good">Muy alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">48–72 h</span></div>
+          <div class="supplier-row"><span class="sr-label">Precio</span><span class="sr-val good">Medio</span></div>
+          <div class="supplier-row"><span class="sr-label">Stock</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">ISO 9001</span><span class="sr-val good">✔</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive; color:var(--navy); margin-bottom:1rem; font-size:1.25rem; margin-top:2rem;">🔩 Tornillería y mecanizados</h3>
+    <div class="supplier-compare">
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Comercial Bastos ⭐</div><div class="supplier-loc">📍 Santiago</div></div>
+          <div class="score-badge high">8/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Tipo</span><span class="sr-val">Tornillería</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">4, 6, 10, 11</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val good">24 h</span></div>
+          <div class="supplier-row"><span class="sr-label">Coste</span><span class="sr-val good">Bajo</span></div>
+          <div class="supplier-row"><span class="sr-label">Asesoramiento</span><span class="sr-val good">Bueno</span></div>
+        </div>
+      </div>
+      <div class="supplier-card top">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Reycar Vigo ⭐</div><div class="supplier-loc">📍 Vigo</div></div>
+          <div class="score-badge high">9/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Tipo</span><span class="sr-val">Mecanizados</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">23, 24, 26</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad</span><span class="sr-val good">Muy alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">3 días</span></div>
+          <div class="supplier-row"><span class="sr-label">Coste</span><span class="sr-val mid">Medio</span></div>
+        </div>
+      </div>
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Tornillería Vigo</div><div class="supplier-loc">📍 Vigo</div></div>
+          <div class="score-badge">8/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Tipo</span><span class="sr-val">Tornillería industrial</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">31, 32, 38</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">24–48 h</span></div>
+          <div class="supplier-row"><span class="sr-label">Coste</span><span class="sr-val good">Bajo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive; color:var(--navy); margin-bottom:1rem; font-size:1.25rem; margin-top:2rem;">⚙️ Rodamientos y cauchos</h3>
+    <div class="supplier-compare">
+      <div class="supplier-card top">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Rodavigo ⭐</div><div class="supplier-loc">📍 Vigo</div></div>
+          <div class="score-badge high">9/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Especialidad</span><span class="sr-val">Rodamientos</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">2, 12, 17, 36</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad</span><span class="sr-val good">Muy alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val good">24 h</span></div>
+        </div>
+      </div>
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Rodamientos Coruña</div><div class="supplier-loc">📍 A Coruña</div></div>
+          <div class="score-badge">8/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Especialidad</span><span class="sr-val">Rodamientos</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">1, 2</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Entrega</span><span class="sr-val">48 h</span></div>
+        </div>
+      </div>
+      <div class="supplier-card">
+        <div class="supplier-header">
+          <div><div class="supplier-name">Cauplas SL ⭐</div><div class="supplier-loc">📍 Pontevedra</div></div>
+          <div class="score-badge">8,5/10</div>
+        </div>
+        <div class="supplier-body">
+          <div class="supplier-row"><span class="sr-label">Especialidad</span><span class="sr-val">Caucho técnico</span></div>
+          <div class="supplier-row"><span class="sr-label">Piezas</span><span class="sr-val">19, 20, 21, 29</span></div>
+          <div class="supplier-row"><span class="sr-label">Calidad</span><span class="sr-val good">Alta</span></div>
+          <div class="supplier-row"><span class="sr-label">Personalización</span><span class="sr-val good">Alta</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:2.5rem">
+      <div class="section-icon icon-teal">🏆</div>
+      <h2>Proveedores seleccionados</h2>
+    </div>
+    <div class="best-table">
+      <div class="best-row">
+        <div class="best-type">Acero, tubo y chapa</div>
+        <div class="best-name">Laser Galicia <span class="supplier-tag">Porriño</span></div>
+        <div class="best-reason">Mejor capacidad de fabricación y corte</div>
+      </div>
+      <div class="best-row">
+        <div class="best-type">Tornillería</div>
+        <div class="best-name">Comercial Bastos <span class="supplier-tag">Santiago</span></div>
+        <div class="best-reason">Rapidez y coste</div>
+      </div>
+      <div class="best-row">
+        <div class="best-type">Mecanizados</div>
+        <div class="best-name">Reycar Vigo <span class="supplier-tag">Vigo</span></div>
+        <div class="best-reason">Precisión industrial</div>
+      </div>
+      <div class="best-row">
+        <div class="best-type">Rodamientos</div>
+        <div class="best-name">Rodavigo <span class="supplier-tag">Vigo</span></div>
+        <div class="best-reason">Especialización técnica</div>
+      </div>
+      <div class="best-row">
+        <div class="best-type">Cauchos / plásticos</div>
+        <div class="best-name">Cauplas SL <span class="supplier-tag">Pontevedra</span></div>
+        <div class="best-reason">Personalización de piezas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONCLUSIONES ══ -->
+  <section id="conclusiones">
+    <div class="section-header">
+      <div class="section-icon icon-teal">🎉</div>
+      <h2>Conclusión del trabajo</h2>
+    </div>
+    <div class="card">
+      <p>Tras realizar un análisis detallado de las opciones disponibles en el mercado, hemos seleccionado los proveedores que mejor se ajustan a las necesidades de <strong>Scootifun Kids</strong> en términos de calidad, coste, plazo de entrega y servicio.</p>
+    </div>
+    <div class="conclusion-cards">
+      <div class="conc-card">
+        <h4>📋 Análisis riguroso</h4>
+        <p>Se ha evaluado a múltiples proveedores en función de criterios clave como calidad, capacidad de fabricación, plazos, costes, flexibilidad y servicio técnico, asegurando una decisión fundamentada y objetiva.</p>
+      </div>
+      <div class="conc-card">
+        <h4>🏆 Selección estratégica</h4>
+        <p>Los proveedores seleccionados destacan por su especialización, fiabilidad y alineación con los requisitos técnicos del proyecto, permitiendo garantizar la calidad del patinete infantil Scootifun Kids.</p>
+      </div>
+      <div class="conc-card">
+        <h4>🤝 Alianzas de valor</h4>
+        <p>Hemos optado por colaboradores que no solo ofrecen buenos productos, sino también un servicio cercano, capacidad de respuesta y compromiso con nuestro proyecto.</p>
+      </div>
+      <div class="conc-card">
+        <h4>📈 Impacto en el proyecto</h4>
+        <p>Esta selección optimiza la cadena de suministro, reduce riesgos de aprovisionamiento y contribuye a la competitividad de Scootifun Kids en el mercado de patinetes infantiles.</p>
+      </div>
+      <div class="conc-card">
+        <h4>🌱 Visión a futuro</h4>
+        <p>Establecemos relaciones a largo plazo con proveedores capaces de acompañarnos en el crecimiento del proyecto, adaptándose a futuras necesidades e innovaciones.</p>
+      </div>
+    </div>
+    <div style="margin-top:2rem; text-align:center;">
+      <div style="display:inline-block; background:var(--teal-light); border-radius:var(--radius); padding:1.4rem 2rem; font-size:.95rem; line-height:1.7; color:var(--text); max-width:600px;">
+        En definitiva, la selección de estos proveedores supone una base sólida para garantizar la <strong>calidad, eficiencia y éxito</strong> de la fabricación del patinete infantil <strong style="color:var(--navy)">Scootifun Kids</strong>. 🛴
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>🛴 <span>Scootifun Kids</span> · Plan de Fabricación y Aprovisionamiento · Curso académico 2026</p>
+  <p style="margin-top:.4rem">Realizado por Susana, Jessica y Xurxo · Gestión y Control del Aprovisionamiento</p>
+</footer>
+
+<script>
+const parts = [
+  [1,"Llanta / rueda"],[2,"Rodamiento"],[3,"Casquillo separador"],[4,"Tornillo eje rueda"],
+  [5,"Horquilla soporte rueda"],[6,"Arandela + tuerca eje"],[7,"Arandela de seguridad"],
+  [8,"Tubo dirección superior"],[9,"Plataforma / base del patinete"],[10,"Tornillo eje trasero"],
+  [11,"Arandela eje trasero"],[12,"Rodamiento dirección"],[13,"Junta tórica / anillo"],
+  [14,"Tubo vertical principal"],[15,"Abrazadera de fijación"],[16,"Barra principal manillar"],
+  [17,"Cazoleta dirección"],[18,"Pasador tipo clip"],[19,"Puño manillar izquierdo"],
+  [20,"Puño manillar derecho"],[21,"Tapón extremo manillar"],[22,"Muelle"],
+  [23,"Perno articulación"],[24,"Casquillo articulación"],[25,"Palanca cierre plegado"],
+  [26,"Pasador palanca"],[27,"Seguro plegado"],[28,"Soporte dirección inferior"],
+  [29,"Freno trasero"],[30,"Guardabarros"],[31,"Collarín cierre tubo"],
+  [32,"Tornillo collarín"],[33,"Soporte gancho cierre"],[34,"Pasador bloqueo"],
+  [35,"Tubo curvo delantero"],[36,"Rodamiento trasero"],[37,"Muelle pequeño"],
+  [38,"Tornillo abrazadera"]
+];
+
+const pg = document.getElementById('partsGrid');
+parts.forEach(([n, name]) => {
+  const d = document.createElement('div');
+  d.className = 'part-item';
+  d.innerHTML = `<div class="part-num">${n}</div><span>${name}</span>`;
+  pg.appendChild(d);
+});
+
+const steps = [
+  ["Prepara la base","Coloca la base del patinete sobre una superficie plana."],
+  ["Monta el soporte dirección inferior","Fija el soporte dirección inferior a la parte delantera de la base con los tornillos correspondientes."],
+  ["Inserta el rodamiento trasero","Introduce el rodamiento trasero en la rueda trasera."],
+  ["Coloca la rueda trasera","Inserta el eje trasero, coloca el freno y asegúralo con el tornillo."],
+  ["Monta la horquilla delantera","Atornilla la horquilla delantera al soporte dirección inferior."],
+  ["Prepara la dirección","Inserta los rodamientos y arandelas en el tubo dirección como se muestra."],
+  ["Inserta el tubo dirección","Introduce el tubo dirección en el soporte inferior."],
+  ["Coloca el tubo dirección superior","Desliza el tubo dirección superior sobre el inferior."],
+  ["Monta el manillar","Introduce el manillar en el tubo superior."],
+  ["Ajusta la altura","Ajusta el manillar a la altura deseada."],
+  ["Fija el collarín de cierre","Coloca el collarín de cierre y aprieta el tornillo para fijar el manillar."],
+  ["Coloca el tapón extremo","Inserta los tapones en los extremos del manillar."],
+  ["Monta la rueda delantera","Introduce el eje de la rueda delantera a través de la horquilla."],
+  ["Fija la rueda delantera","Coloca el casquillo, la arandela y aprieta el tornillo para asegurar la rueda."],
+  ["Comprueba y ajusta","Verifica que todas las piezas estén bien ajustadas y que el patinete funcione correctamente."],
+  ["¡Listo para rodar!","Tu patinete Scootifun Kids está listo para la diversión. ¡A disfrutar!"]
+];
+
+const sg = document.getElementById('stepsGrid');
+steps.forEach(([title, desc], i) => {
+  const d = document.createElement('div');
+  d.className = 'step-card';
+  d.innerHTML = `<div class="step-num">${i+1}</div><h4>${title}</h4><p>${desc}</p>`;
+  sg.appendChild(d);
+});
+
+const pertData = [
+  [1,"Prepara la base",5,"–",0,5,0,5,0,true],
+  [2,"Monta soporte dirección inferior",5,"1",5,10,5,10,0,true],
+  [3,"Inserta el rodamiento trasero",5,"2",10,15,10,15,0,true],
+  [4,"Coloca la rueda trasera",5,"3",15,20,15,20,0,true],
+  [5,"Monta la horquilla delantera",5,"1",5,10,10,15,5,false],
+  [6,"Prepara la dirección",5,"5,2",10,15,15,20,5,false],
+  [7,"Inserta el tubo dirección",5,"6",15,20,20,25,5,false],
+  [8,"Coloca el tubo dirección superior",5,"7",20,25,25,30,5,false],
+  [9,"Monta el manillar",3,"1",5,8,7,10,2,false],
+  [10,"Ajusta la altura",4,"9",8,12,10,14,2,false],
+  [11,"Fija el collarín de cierre",4,"10",12,16,14,18,2,false],
+  [12,"Coloca el tapón extremo",3,"11",16,19,18,21,2,false],
+  [13,"Monta la rueda delantera",5,"1",5,10,5,10,0,false],
+  [14,"Fija la rueda delantera",4,"13",10,14,10,14,0,false],
+  [15,"Comprueba y ajusta",4,"14",14,18,14,18,0,false],
+  [16,"¡Listo para rodar!",5,"4,8,12,15",20,25,20,25,0,true]
+];
+
+const pb = document.getElementById('pertBody');
+pertData.forEach(([id,act,dur,pred,es,ef,ls,lf,slack,crit]) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="font-weight:800; color:var(--navy)">${id}</td>
+    <td>${act}</td>
+    <td style="text-align:center">${dur} min</td>
+    <td style="text-align:center">${pred}</td>
+    <td style="text-align:center">${es}</td>
+    <td style="text-align:center">${ef}</td>
+    <td style="text-align:center">${ls}</td>
+    <td style="text-align:center">${lf}</td>
+    <td style="text-align:center">${slack}</td>
+    <td style="text-align:center"><span class="${crit?'critical-yes':'critical-no'}">${crit?'Sí':'No'}</span></td>`;
+  pb.appendChild(tr);
+});
+
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('onclick').includes(id));
+  });
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  return false;
+}
+
+function toggleBurger() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>
